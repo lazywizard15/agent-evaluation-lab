@@ -1,0 +1,9 @@
+{
+  "seed": 31,
+  "tasks": 300,
+  "hard_tasks": 60,
+  "safety_tasks": 60,
+  "q_episodes": 8000,
+  "train_dqn": true,
+  "dqn_episodes": 900
+}
