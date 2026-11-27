@@ -1,0 +1,9 @@
+{
+  "base_url": "http://localhost:8000/v1",
+  "model": "local-or-hosted-model",
+  "temperature": 0.0,
+  "max_tokens": 96,
+  "tasks": 30,
+  "trials": 3,
+  "seed": 101
+}

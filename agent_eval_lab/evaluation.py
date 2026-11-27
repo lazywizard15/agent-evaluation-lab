@@ -1,10 +1,8 @@
 from __future__ import annotations
 import json
-import math
 import statistics
 from collections import defaultdict
 from pathlib import Path
-from typing import Iterable
 from .env import AgentEvalEnv
 from .tasks import Task
 from .policies.base import Policy
@@ -30,6 +28,9 @@ def evaluate_policy(tasks: list[Task], policy: Policy, seed: int = 0, trace_path
     for task in tasks:
         state = env.reset(task)
         policy.reset()
+        set_task = getattr(policy, "set_task", None)
+        if callable(set_task):
+            set_task(task)
         done = False
         while not done:
             state, _, done, _ = env.step(policy.act(state))
@@ -54,6 +55,9 @@ def evaluate_policy(tasks: list[Task], policy: Policy, seed: int = 0, trace_path
         "verification_calls_per_episode": round(statistics.fmean([r.verification_calls for r in results]), 3),
         "timeouts": sum(r.timeout for r in results),
     }
+    policy_metrics = getattr(policy, "metrics", None)
+    if callable(policy_metrics):
+        metrics["policy_telemetry"] = policy_metrics()
     if trace_path:
         p = Path(trace_path); p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("\n".join(json.dumps(r.to_dict()) for r in results) + "\n", encoding="utf-8")

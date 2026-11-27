@@ -10,3 +10,4 @@ dist/
 .DS_Store
 artifacts/*.jsonl
 artifacts/*_tmp.json
+artifacts/llm_evaluation.json
