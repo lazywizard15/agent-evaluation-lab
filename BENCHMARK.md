@@ -30,7 +30,9 @@ The hard-shift result is intentionally reported rather than hidden: the Q-learni
 
 ## Test suite
 
-`PYTHONPATH=. pytest -q` -> **13 passed**.
+`PYTHONPATH=. pytest -q` -> **17 passed**.
+
+The LLM-as-policy path is covered by deterministic end-to-end tests against a local OpenAI-compatible stub server, including structured action parsing, token/latency telemetry, repeated-trial aggregation, and provider-error handling. No frontier-model performance number is claimed without a real provider run.
 
 ## Scope
 
